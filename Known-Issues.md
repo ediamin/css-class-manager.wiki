@@ -1,5 +1,3 @@
-# Known Issues
-
 ## Body Classes Preview in Block Editor
 
 The body classes feature requires specific conditions to work properly in the block editor preview:
