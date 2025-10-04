@@ -9,17 +9,17 @@ Use `css_class_manager_filtered_class_names` filter to add class names from a PH
 Example:
 ```php
 <?php
+
+use CSSClassManager\ClassPreset;
+
 function plugin_prefix_add_css_classes( $class_names ) {
     $additional_css_names =  [
-        [
-            'name'        => 'flex',
-        ],
-        [
-            'name'        => 'hidden',
-            'description' => __( 'Hide element', 'textdomain' ),
-        ],
+        new ClassPreset( 'flex' ),
+		new ClassPreset( 'hidden', __( 'Hide element', 'textdomain' ) ),
     ];
+
     return array_merge( $class_names, $additional_css_names );
 }
 add_filter( 'css_class_manager_filtered_class_names', 'plugin_prefix_add_css_classes' );
+
 ```
