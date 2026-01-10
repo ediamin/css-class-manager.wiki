@@ -56,3 +56,16 @@ function plugin_prefix_add_custom_css( $css ) {
 }
 add_filter( 'css_class_manager_theme_classes_css', 'plugin_prefix_add_custom_css' );
 ```
+
+### How to add CSS classes without saving them to the database or class manager list
+
+Enable the **Press Space to add class names without creating them** option in **Preferences** inside the **Class Manager** modal.
+
+When this setting is enabled, you can type class names in the CSS class input and press <kbd>Space</kbd> to add them directly, without saving them to the database.
+
+You can also copy and paste multiple class names and press <kbd>Space</kbd>. All class names will be added, but none of them will be saved to the class list.
+
+You can see the screencast below for a clearer example:
+
+https://github.com/user-attachments/assets/fdbd2d56-cb97-4319-a23e-537f055b9ce2
+
