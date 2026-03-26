@@ -69,3 +69,23 @@ You can see the screencast below for a clearer example:
 
 https://github.com/user-attachments/assets/fdbd2d56-cb97-4319-a23e-537f055b9ce2
 
+### How to use the priority property for class presets
+When using the `css_class_manager_filtered_class_names` filter, you can use the `priority` property of the `ClassPreset` class to control the order of class names in the dropdown list. Class names are sorted by priority first, then alphabetically. By default, all class names have a priority of 0. Here is an example:
+
+```php
+<?php
+function plugin_prefix_add_css_classes( $class_names ) {
+	$additional_css_names =  [
+		new ClassPreset( 'hidden', __( 'Hide element', 'textdomain' ), null, 10 ),
+		new ClassPreset( 'flex', '', null, 10 ),
+		new ClassPreset( 'md:flex', '', null, 11 ),
+	];
+
+	return array_merge( $class_names, $additional_css_names );
+}
+add_filter( 'css_class_manager_filtered_class_names', 'plugin_prefix_add_css_classes' );
+```
+
+In this example, `md:flex` has the highest priority, so it appears at the top. The `flex` and `hidden` classes share the same priority and are then sorted alphabetically.
+ 
+<img width="472" height="640" alt="priority-order" src="https://github.com/user-attachments/assets/495d521f-98ae-483e-b19b-9e1483018947" />
